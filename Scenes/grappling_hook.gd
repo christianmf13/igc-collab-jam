@@ -4,15 +4,21 @@ extends Node2D
 @onready var player := get_parent()
 @onready var rope: Line2D = $Rope
 
-##How long is the spring at rest?
-@export var rest_length = 2.0
+##How long is the grapple hook at rest?
+@export var rest_length : float = 10.0
 ##How hard does it pull the player?
 @export var stiffness = 10.0
 ##How much does the player bob? (lower = more)
 @export var damping = 2.0
 
+
 var launched = false
 var target : Vector2
+
+func _ready() -> void:
+	#launched = true
+	#launched = false
+	pass
 
 func _process(delta: float) -> void:
 	ray_cast_2d.look_at(get_global_mouse_position())
@@ -46,7 +52,7 @@ func handle_grapple(delta):
 		var spring_force_magnitude = stiffness * displacement
 		var spring_force = target_direction * spring_force_magnitude
 		var velocity_dot = player.velocity.dot(target_direction)
-		damping = -damping * velocity_dot * target_direction
+		var damping = -damping * velocity_dot * target_direction
 		force = spring_force + damping 
 		
 	player.velocity += force * delta

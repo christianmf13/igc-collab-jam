@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var grappling_hook: Node2D = $GrapplingHook
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 @export var SPEED = 300.0
@@ -14,8 +15,9 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if Input.is_action_just_pressed("jump") and (is_on_floor() || grappling_hook.launched):
+		velocity.y += JUMP_VELOCITY
+		grappling_hook.retract()
 
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("left", "right")
@@ -26,10 +28,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerp(velocity.x, 0.0, deceleration)
 	
 	#Flip sprite based on input direction
-	if direction > 0:
-		animated_sprite_2d.flip_h = false
-	if direction < 0:
-		animated_sprite_2d.flip_h = true
+	#if direction > 0:
+		#animated_sprite_2d.flip_h = false
+	#if direction < 0:
+		#animated_sprite_2d.flip_h = true
 
 	move_and_slide()
 	

@@ -17,19 +17,33 @@ offset_bottom = 40.0
 position = Vector2(95, 20)
 shape = SubResource("RectangleShape2D_l5l38")
 
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=957668279]
+offset_left = 263.0
+offset_top = -300.0
+offset_right = 453.0
+offset_bottom = -260.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="ColorRect3" unique_id=184368336]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect3/StaticBody2D" unique_id=1451520948]
+position = Vector2(95, 20)
+shape = SubResource("RectangleShape2D_l5l38")
+
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=832838684]
-offset_left = 256.0
-offset_top = 174.0
-offset_right = 446.0
-offset_bottom = 214.0
+offset_left = 497.99994
+offset_top = 167.0
+offset_right = 688.0
+offset_bottom = 207.0
+rotation = -3.1409385
 
 [node name="StaticBody2D" type="StaticBody2D" parent="ColorRect2" unique_id=1922951906]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="ColorRect2/StaticBody2D" unique_id=2004091584]
-position = Vector2(95, 20)
+position = Vector2(95.01306, 19.937853)
 shape = SubResource("RectangleShape2D_l5l38")
 
 [node name="Player" parent="." unique_id=2071057714 instance=ExtResource("2_ugl4s")]
-position = Vector2(76, -39)
+position = Vector2(93, -32)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=919538731]
+position = Vector2(-17, -7)
