@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cxk1voidab2jw"]
+
+[ext_resource type="Script" uid="uid://bouxltnjsjkac" path="res://Scenes/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://undaitgr0jqw" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://bch4flkbu8c1l" path="res://Scenes/grappling_hook.gd" id="3_6t5aa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6t5aa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vgqql"]
+radius = 27.0
+height = 64.0
+
+[node name="Player" type="CharacterBody2D" unique_id=2071057714]
+collision_layer = 2
+script = ExtResource("1_cvnsp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=298956281]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=886097785]
+shape = SubResource("CapsuleShape2D_vgqql")
+
+[node name="GrapplingHook" type="Node2D" parent="." unique_id=315684977]
+script = ExtResource("3_6t5aa")
+
+[node name="RayCast2D" type="RayCast2D" parent="GrapplingHook" unique_id=1399844289]
+target_position = Vector2(750, 0)
+
+[node name="Rope" type="Line2D" parent="GrapplingHook" unique_id=443671372]
+points = PackedVector2Array(0, 0, 0, 0)
+default_color = Color(0, 0, 0, 1)

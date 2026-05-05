@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://xkqoiso3a04w"]
+
+[ext_resource type="PackedScene" uid="uid://cxk1voidab2jw" path="res://Scenes/player.tscn" id="2_ugl4s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5l38"]
+size = Vector2(190, 40)
+
+[node name="Feature testing" type="Node2D" unique_id=1547607055]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1373455347]
+offset_right = 190.0
+offset_bottom = 40.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="ColorRect" unique_id=1274317065]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/StaticBody2D" unique_id=974752020]
+position = Vector2(95, 20)
+shape = SubResource("RectangleShape2D_l5l38")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=832838684]
+offset_left = 256.0
+offset_top = 174.0
+offset_right = 446.0
+offset_bottom = 214.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="ColorRect2" unique_id=1922951906]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ColorRect2/StaticBody2D" unique_id=2004091584]
+position = Vector2(95, 20)
+shape = SubResource("RectangleShape2D_l5l38")
+
+[node name="Player" parent="." unique_id=2071057714 instance=ExtResource("2_ugl4s")]
+position = Vector2(76, -39)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=919538731]
